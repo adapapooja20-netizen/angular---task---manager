@@ -1,0 +1,23 @@
+<div class="box">
+  <h1>Angular Task Manager</h1>
+
+  <div class="add">
+    <input [(ngModel)]="newTask" placeholder="Enter task" (keyup.enter)="addTask()">
+    <button (click)="addTask()">Add</button>
+  </div>
+
+  <div class="filters">
+    <button (click)="filter = 'all'">All</button>
+    <button (click)="filter = 'pending'">Pending</button>
+    <button (click)="filter = 'done'">Completed</button>
+  </div>
+
+  <p *ngIf="filteredTasks.length === 0">No tasks yet</p>
+
+  <div class="task" *ngFor="let task of filteredTasks">
+    <span [class.done]="task.done" (click)="toggleTask(task)">
+      {{ task.done ? '✅' : '⬜' }} {{ task.title }}
+    </span>
+    <button (click)="deleteTask(task.id)">Delete</button>
+  </div>
+</div>
