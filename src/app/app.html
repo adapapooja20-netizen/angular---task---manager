@@ -1,15 +1,19 @@
 <div class="box">
   <h1>Angular Task Manager</h1>
+  <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
 
-  <div class="add">
-    <input [(ngModel)]="newTask" placeholder="Enter task" (keyup.enter)="addTask()">
-    <button (click)="addTask()">Add</button>
-  </div>
+ <form class="add" [formGroup]="taskForm" (ngSubmit)="addTask()">
+  <input formControlName="title" placeholder="Enter task">
+  <button type="submit" [disabled]="taskForm.invalid">Add</button>
+</form>
+<p *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched" style="color: red;">
+  Task title must be at least 3 characters and not only spaces
+</p>
 
   <div class="filters">
-    <button (click)="filter = 'all'">All</button>
-    <button (click)="filter = 'pending'">Pending</button>
-    <button (click)="filter = 'done'">Completed</button>
+    <button (click)="setFilter('all')">All</button>
+    <button (click)="setFilter('pending')">Pending</button>
+    <button (click)="setFilter('done')">Completed</button>
   </div>
 
   <p *ngIf="filteredTasks.length === 0">No tasks yet</p>
@@ -21,3 +25,5 @@
     <button (click)="deleteTask(task.id)">Delete</button>
   </div>
 </div>
+<a routerLink="/admin">Admin</a>
+<router-outlet></router-outlet>

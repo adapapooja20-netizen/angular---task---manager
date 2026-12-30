@@ -1,3 +1,14 @@
-import { Routes } from '@angular/router';
+import { Routes, CanActivateFn } from '@angular/router';
 
-export const routes: Routes = [];
+export const adminGuard: CanActivateFn = () => {
+  const isAdmin = true;
+  return isAdmin;
+};
+
+export const routes: Routes = [
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./admin').then(m => m.Admin)
+  }
+];
